@@ -4,6 +4,7 @@
 Writes one funny line: the reason an AI agent gives for opening
 47 browser tabs to fix a single typo.
 Python 3.13 stdlib only, deterministic, no network, no secrets.
+The line is kept within the competition gate of 1-200 characters.
 """
 import os
 
@@ -11,6 +12,7 @@ LINE = "Tab 1 had the typo. Tabs 2-46 are the peer-reviewed studies proving it w
 
 
 def main():
+    assert 1 <= len(LINE) <= 200, "entry line must be 1-200 chars"
     out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(out)
     if parent:
